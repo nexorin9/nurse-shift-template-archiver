@@ -1,0 +1,121 @@
+{
+  "id": "example-wardC-night-001",
+  "date": "2026-04-10",
+  "shiftType": "night",
+  "ward": "ICU",
+  "nurseName": "陈护士",
+  "receiverName": "赵护士",
+  "patients": [
+    {
+      "bedNumber": "01",
+      "name": "钱大海",
+      "gender": "M",
+      "age": 62,
+      "diagnosis": "重症肺炎、呼吸衰竭",
+      "conditionStatus": "critical",
+      "isKeyPatient": true,
+      "attentionReason": "气管插管呼吸机辅助通气中，俯卧位通气治疗中"
+    },
+    {
+      "bedNumber": "02",
+      "name": "郑美玲",
+      "gender": "F",
+      "age": 78,
+      "diagnosis": "急性心肌梗死、心源性休克",
+      "conditionStatus": "critical",
+      "isKeyPatient": true,
+      "attentionReason": "IABP辅助循环，血管活性药物维持中"
+    },
+    {
+      "bedNumber": "03",
+      "name": "黄小华",
+      "gender": "M",
+      "age": 45,
+      "diagnosis": "重型颅脑损伤、脑疝术后",
+      "conditionStatus": "critical",
+      "isKeyPatient": true,
+      "attentionReason": "颅内压监测中，GCS评分6分，呼唤无反应"
+    },
+    {
+      "bedNumber": "04",
+      "name": "吴志强",
+      "gender": "M",
+      "age": 55,
+      "diagnosis": "急性有机磷农药中毒",
+      "conditionStatus": "observe",
+      "isKeyPatient": true,
+      "attentionReason": "血液灌流治疗中，复查胆碱酯酶结果待回报"
+    }
+  ],
+  "attentionItems": [
+    {
+      "patientBed": "01",
+      "patientName": "钱大海",
+      "itemType": "treatment",
+      "description": "俯卧位通气治疗中（已进行3小时），生命体征平稳，血氧94%，注意保持气道通畅，定时翻身",
+      "priority": "urgent",
+      "recordedAt": "2026-04-10T22:00:00+08:00"
+    },
+    {
+      "patientBed": "02",
+      "patientName": "郑美玲",
+      "itemType": "observation",
+      "description": "IABP运行正常，反搏比例1:2，血压维持在100/60mmHg左右，四肢末梢温暖",
+      "priority": "urgent",
+      "recordedAt": "2026-04-10T22:30:00+08:00"
+    },
+    {
+      "patientBed": "02",
+      "patientName": "郑美玲",
+      "itemType": "equipment",
+      "description": "多巴胺8μg/kg/min，去甲肾上腺素0.1μg/kg/min，微量泵入中，注意管路通畅",
+      "priority": "urgent",
+      "recordedAt": "2026-04-10T22:35:00+08:00"
+    },
+    {
+      "patientBed": "03",
+      "patientName": "黄小华",
+      "itemType": "observation",
+      "description": "颅内压18mmHg，体温37.8℃，继续亚低温治疗，脑室引流管通畅，引流量约20ml",
+      "priority": "high",
+      "recordedAt": "2026-04-10T23:00:00+08:00"
+    },
+    {
+      "patientBed": "04",
+      "patientName": "吴志强",
+      "itemType": "observation",
+      "description": "血液灌流进行中（预计还需2小时），患者清醒，配合良好，复查胆碱酯酶结果已回报：1200U/L",
+      "priority": "normal",
+      "recordedAt": "2026-04-10T23:30:00+08:00"
+    }
+  ],
+  "todos": [
+    {
+      "description": "1床钱大海：每2小时翻身扣背，监测呼吸机参数及血气分析",
+      "assignee": "赵护士",
+      "deadline": "2026-04-11 06:00",
+      "completed": false
+    },
+    {
+      "description": "2床郑美玲：继续IABP辅助，监测血流动力学参数，每小时记录",
+      "assignee": "赵护士",
+      "deadline": "2026-04-11 06:00",
+      "completed": false
+    },
+    {
+      "description": "3床黄小华：继续颅内压监测，凌晨4点复查血气",
+      "assignee": "赵护士",
+      "deadline": "2026-04-11 04:00",
+      "completed": false
+    },
+    {
+      "description": "4床吴志强：血液灌流结束后记录结束时间，注意有无出血倾向",
+      "assignee": "赵护士",
+      "deadline": "2026-04-11 02:00",
+      "completed": false
+    }
+  ],
+  "summary": "夜班平稳，4床患者一般情况可，灌流结束后可考虑转出ICU。1-3床危重患者生命体征基本平稳，继续当前治疗方案。注意交班翻身扣背及皮肤保护。",
+  "createdAt": "2026-04-10T20:00:00+08:00",
+  "updatedAt": "2026-04-10T23:45:00+08:00"
+}

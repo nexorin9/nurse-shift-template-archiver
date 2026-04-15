@@ -1,0 +1,106 @@
+{
+  "id": "example-wardB-evening-001",
+  "date": "2026-04-10",
+  "shiftType": "evening",
+  "ward": "外科",
+  "nurseName": "张护士",
+  "receiverName": "刘护士",
+  "patients": [
+    {
+      "bedNumber": "01",
+      "name": "李伟",
+      "gender": "M",
+      "age": 52,
+      "diagnosis": "直肠癌术后第3天",
+      "conditionStatus": "observe",
+      "isKeyPatient": true,
+      "attentionReason": "术后引流液偏多，需记录引流量及性状"
+    },
+    {
+      "bedNumber": "02",
+      "name": "周小红",
+      "gender": "F",
+      "age": 42,
+      "diagnosis": "乳腺癌改良根治术后第1天",
+      "conditionStatus": "observe",
+      "isKeyPatient": true,
+      "attentionReason": "伤口加压包扎中，注意观察有无渗血、肢体肿胀"
+    },
+    {
+      "bedNumber": "03",
+      "name": "马建国",
+      "gender": "M",
+      "age": 68,
+      "diagnosis": "股骨颈骨折术前",
+      "conditionStatus": "stable",
+      "isKeyPatient": false
+    },
+    {
+      "bedNumber": "04",
+      "name": "孙桂兰",
+      "gender": "F",
+      "age": 55,
+      "diagnosis": "胆囊结石伴急性胆囊炎（保守治疗后）",
+      "conditionStatus": "stable",
+      "isKeyPatient": false
+    },
+    {
+      "bedNumber": "05",
+      "name": "吴斌",
+      "gender": "M",
+      "age": 33,
+      "diagnosis": "阑尾周围脓肿引流术后",
+      "conditionStatus": "observe",
+      "isKeyPatient": false
+    }
+  ],
+  "attentionItems": [
+    {
+      "patientBed": "01",
+      "patientName": "李伟",
+      "itemType": "observation",
+      "description": "腹部引流管引出暗红色血性液约200ml，通知医生，暂继续观察",
+      "priority": "high",
+      "recordedAt": "2026-04-10T15:30:00+08:00"
+    },
+    {
+      "patientBed": "02",
+      "patientName": "周小红",
+      "itemType": "equipment",
+      "description": "左上肢加压包扎中，末梢血运良好，无明显肿胀，主诉轻度麻木感",
+      "priority": "normal",
+      "recordedAt": "2026-04-10T16:00:00+08:00"
+    },
+    {
+      "patientBed": "05",
+      "patientName": "吴斌",
+      "itemType": "treatment",
+      "description": "引流液量约80ml，颜色较上午变浅，继续抗感染治疗",
+      "priority": "normal",
+      "recordedAt": "2026-04-10T17:00:00+08:00"
+    }
+  ],
+  "todos": [
+    {
+      "description": "密切观察1床李伟引流液颜色、量变化，每小时记录",
+      "assignee": "刘护士",
+      "deadline": "2026-04-10 22:00",
+      "completed": false
+    },
+    {
+      "description": "2床周小红患侧肢体末梢血运监测，警惕血管神经损伤",
+      "assignee": "刘护士",
+      "deadline": "2026-04-10 21:00",
+      "completed": false
+    },
+    {
+      "description": "准备明日术前宣教材料（3床马建国）",
+      "assignee": "刘护士",
+      "deadline": "2026-04-10 20:00",
+      "completed": false
+    }
+  ],
+  "summary": "中班平稳过渡，1床李伟引流液偏多已通知医生，2床周小红术后一般情况良好，伤口无明显渗血。5床吴斌引流减少。继续观察引流及伤口情况。",
+  "createdAt": "2026-04-10T14:00:00+08:00",
+  "updatedAt": "2026-04-10T17:30:00+08:00"
+}

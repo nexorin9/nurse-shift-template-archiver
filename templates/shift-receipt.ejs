@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>护理交班回执 - <%= shiftRecord.date %> - <%= shiftRecord.ward %></title>
+  <style>
+    @page {
+      size: A5 portrait;
+      margin: 10mm;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Microsoft YaHei', 'PingFang SC', -apple-system, sans-serif;
+      font-size: 12px;
+      color: #333;
+      width: 148mm;
+      background: #fff;
+    }
+    .receipt {
+      width: 100%;
+      border: 1px solid #333;
+      padding: 8px;
+    }
+    .header {
+      text-align: center;
+      border-bottom: 2px solid #333;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+    }
+    .header h1 {
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+    .header-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      margin-top: 4px;
+      color: #555;
+    }
+    .section {
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-size: 11px;
+      font-weight: bold;
+      background: #f0f0f0;
+      padding: 3px 6px;
+      border: 1px solid #ccc;
+      margin-bottom: 3px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 3px 5px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f9f9f9;
+      font-weight: bold;
+      width: 20%;
+    }
+    .status-stable { color: #52c41a; font-weight: bold; }
+    .status-observe { color: #faad14; font-weight: bold; }
+    .status-critical { color: #ff4d4f; font-weight: bold; }
+    .priority-urgent { color: #ff4d4f; }
+    .priority-high { color: #fa8c16; }
+    .priority-normal { color: #1890ff; }
+    .priority-low { color: #999; }
+    .attention-list, .todo-list {
+      list-style: none;
+    }
+    .attention-list li, .todo-list li {
+      padding: 2px 0;
+      border-bottom: 1px dotted #ddd;
+      font-size: 10px;
+    }
+    .attention-list li:last-child, .todo-list li:last-child {
+      border-bottom: none;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0 3px;
+      border-radius: 2px;
+      font-size: 9px;
+      margin-right: 3px;
+    }
+    .badge-medication { background: #e6f7ff; color: #1890ff; }
+    .badge-treatment { background: #f6ffed; color: #52c41a; }
+    .badge-observation { background: #fff7e6; color: #fa8c16; }
+    .badge-equipment { background: #f9f0ff; color: #722ed1; }
+    .badge-diet { background: #fff1f0; color: #eb2f96; }
+    .badge-psychological { background: #f0f5ff; color: #2f54eb; }
+    .badge-fall_risk { background: #fff1f0; color: #ff4d4f; }
+    .badge-other { background: #f5f5f5; color: #666; }
+    .summary-text {
+      font-size: 10px;
+      line-height: 1.6;
+      padding: 4px;
+      background: #fafafa;
+      border: 1px solid #eee;
+      min-height: 30px;
+    }
+    .signature-block {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid #ccc;
+    }
+    .signature-item {
+      text-align: center;
+      width: 45%;
+      font-size: 10px;
+    }
+    .signature-line {
+      border-top: 1px solid #333;
+      margin-top: 20px;
+      padding-top: 3px;
+    }
+    .footer {
+      text-align: center;
+      font-size: 8px;
+      color: #999;
+      margin-top: 4px;
+    }
+    .no-data {
+      text-align: center;
+      color: #999;
+      font-size: 10px;
+      padding: 8px;
+    }
+    .batch-header {
+      text-align: center;
+      padding: 6px;
+      background: #f0f0f0;
+      border-bottom: 1px solid #ccc;
+      margin: -8px -8px 6px -8px;
+    }
+    .batch-header h2 {
+      font-size: 14px;
+    }
+    .batch-header .meta {
+      font-size: 10px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <% if (isBatch) { %>
+  <div class="batch-header">
+    <h2>护理交班批量回执</h2>
+    <div class="meta">科室：<%= batchWard %> | 日期：<%= batchDate %> | 生成时间：<%= generatedAt %></div>
+  </div>
+  <% } else { %>
+  <div class="receipt">
+    <div class="header">
+      <h1>护理交班回执</h1>
+      <div class="header-meta">
+        <span>日期：<%= shiftRecord.date %></span>
+        <span>班次：<%= shiftLabels[shiftRecord.shiftType] %></span>
+        <span>科室：<%= shiftRecord.ward %></span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">交班信息</div>
+      <table>
+        <tr>
+          <th>交班护士</th>
+          <td><%= shiftRecord.nurseName %></td>
+          <th>接班护士</th>
+          <td><%= shiftRecord.receiverName || '（待填写）' %></td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-title">床位一览表（<%= shiftRecord.patients.length %> 名患者）</div>
+      <% if (shiftRecord.patients.length > 0) { %>
+      <table>
+        <thead>
+          <tr>
+            <th>床位</th>
+            <th>姓名</th>
+            <th>性别</th>
+            <th>年龄</th>
+            <th>诊断</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% shiftRecord.patients.forEach(function(p) { %>
+          <tr>
+            <td><strong><%= p.bedNumber %></strong></td>
+            <td><%= p.name %></td>
+            <td><%= p.gender === 'M' ? '男' : '女' %></td>
+            <td><%= p.age %></td>
+            <td><%= p.diagnosis %></td>
+            <td class="status-<%= p.conditionStatus %>"><%= conditionLabels[p.conditionStatus] %></td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+      <% } else { %>
+      <div class="no-data">暂无患者信息</div>
+      <% } %>
+    </div>
+
+    <% if (shiftRecord.attentionItems.length > 0) { %>
+    <div class="section">
+      <div class="section-title">重点关注事项（<%= shiftRecord.attentionItems.length %> 项）</div>
+      <ul class="attention-list">
+        <% shiftRecord.attentionItems.forEach(function(item) { %>
+        <li>
+          <span class="badge badge-<%= item.itemType %>"><%= attentionLabels[item.itemType] %></span>
+          <strong>[<%= item.patientBed %> <%= item.patientName %>]</strong>
+          <%= item.description %>
+          <span class="priority-<%= item.priority %>">【<%= priorityLabels[item.priority] %>】</span>
+        </li>
+        <% }); %>
+      </ul>
+    </div>
+    <% } %>
+
+    <% if (shiftRecord.todos.length > 0) { %>
+    <div class="section">
+      <div class="section-title">待办事项（<%= shiftRecord.todos.length %> 项）</div>
+      <ul class="todo-list">
+        <% shiftRecord.todos.forEach(function(todo) { %>
+        <li>
+          <% if (todo.completed) { %>✓<% } else { %>○<% } %>
+          <%= todo.description %>
+          <% if (todo.assignee) { %> → <%= todo.assignee %><% } %>
+          <% if (todo.deadline) { %>（<%= todo.deadline %>）<% } %>
+        </li>
+        <% }); %>
+      </ul>
+    </div>
+    <% } %>
+
+    <% if (shiftRecord.summary) { %>
+    <div class="section">
+      <div class="section-title">交班摘要</div>
+      <div class="summary-text"><%= shiftRecord.summary %></div>
+    </div>
+    <% } %>
+
+    <div class="signature-block">
+      <div class="signature-item">
+        <div>交班护士签字：</div>
+        <div class="signature-line"><%= shiftRecord.nurseName %></div>
+      </div>
+      <div class="signature-item">
+        <div>接班护士签字：</div>
+        <div class="signature-line"><%= shiftRecord.receiverName || '' %></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      记录ID：<%= shiftRecord.id %> | 生成时间：<%= generatedAt %> | 由 NSTA CLI 工具生成
+    </div>
+  </div>
+  <% } %>
+</body>
+</html>

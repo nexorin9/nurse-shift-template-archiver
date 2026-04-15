@@ -1,0 +1,100 @@
+{
+  "id": "example-wardA-day-001",
+  "date": "2026-04-10",
+  "shiftType": "day",
+  "ward": "内科",
+  "nurseName": "李护士",
+  "receiverName": "王护士",
+  "patients": [
+    {
+      "bedNumber": "01",
+      "name": "张明",
+      "gender": "M",
+      "age": 58,
+      "diagnosis": "高血压病3级（极高危）",
+      "conditionStatus": "stable",
+      "isKeyPatient": false
+    },
+    {
+      "bedNumber": "02",
+      "name": "王秀英",
+      "gender": "F",
+      "age": 72,
+      "diagnosis": "2型糖尿病伴多个并发症",
+      "conditionStatus": "observe",
+      "isKeyPatient": true,
+      "attentionReason": "血糖波动较大，需密切监测空腹及餐后血糖"
+    },
+    {
+      "bedNumber": "03",
+      "name": "刘芳",
+      "gender": "F",
+      "age": 45,
+      "diagnosis": "冠心病、心绞痛",
+      "conditionStatus": "stable",
+      "isKeyPatient": false
+    },
+    {
+      "bedNumber": "04",
+      "name": "陈建国",
+      "gender": "M",
+      "age": 65,
+      "diagnosis": "慢性阻塞性肺疾病急性加重期",
+      "conditionStatus": "observe",
+      "isKeyPatient": true,
+      "attentionReason": "今日血氧偏低，继续氧疗，警惕呼吸衰竭"
+    },
+    {
+      "bedNumber": "05",
+      "name": "赵丽娟",
+      "gender": "F",
+      "age": 38,
+      "diagnosis": "急性胃炎",
+      "conditionStatus": "stable",
+      "isKeyPatient": false
+    }
+  ],
+  "attentionItems": [
+    {
+      "patientBed": "02",
+      "patientName": "王秀英",
+      "itemType": "observation",
+      "description": "早餐后血糖18.6mmol/L，已通知医生，遵医嘱追加胰岛素4单位",
+      "priority": "high",
+      "recordedAt": "2026-04-10T08:30:00+08:00"
+    },
+    {
+      "patientBed": "04",
+      "patientName": "陈建国",
+      "itemType": "treatment",
+      "description": "血氧持续偏低（90-92%），继续面罩吸氧4L/min，注意呼吸形态",
+      "priority": "high",
+      "recordedAt": "2026-04-10T08:45:00+08:00"
+    },
+    {
+      "patientBed": "01",
+      "patientName": "张明",
+      "itemType": "medication",
+      "description": "硝苯地平缓释片20mg q12h口服，降压药按时服用",
+      "priority": "normal",
+      "recordedAt": "2026-04-10T09:00:00+08:00"
+    }
+  ],
+  "todos": [
+    {
+      "description": "联系内分泌科会诊，评估王秀英血糖管理方案",
+      "assignee": "王护士",
+      "deadline": "2026-04-10 12:00",
+      "completed": false
+    },
+    {
+      "description": "监测陈建国血氧变化，每2小时记录一次",
+      "assignee": "王护士",
+      "deadline": "2026-04-10 18:00",
+      "completed": false
+    }
+  ],
+  "summary": "早班整体平稳，2床王秀英血糖偏高已处理，4床陈建国血氧偏低继续观察。新入1床张明，血压偏高已给药。请中班继续关注血糖及血氧变化。",
+  "createdAt": "2026-04-10T08:00:00+08:00",
+  "updatedAt": "2026-04-10T08:50:00+08:00"
+}
